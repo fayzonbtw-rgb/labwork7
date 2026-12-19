@@ -1,0 +1,13 @@
+FROM python:3.12
+
+WORKDIR /app
+
+COPY pyproject.toml pdm.lock ./
+
+RUN pip install --no-cache-dir pdm && \
+    pdm install --prod --no-editable
+
+COPY src/ ./src/
+
+CMD ["python", "-m", "user_backend"]
+

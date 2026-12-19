@@ -1,0 +1,27 @@
+name: Regression test
+
+on:
+  pull_request:
+    branches: ['main']
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        working-directory: ./backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Run regression test
+        working-directory: ./backend
+        run: python -m pytest tests/test_user.py

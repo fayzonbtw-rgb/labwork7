@@ -1,4 +1,4 @@
-FROM alpine:3 as nginxbuild
+FROM alpine:3 AS nginxbuild
 
 # Install OpenSSl, PCRE and AIO libraries
 RUN apk update && apk upgrade \
